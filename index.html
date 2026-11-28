@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Currency Converter</title>
+
+    <link href="style.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Choices.js CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Currency Converter</h2>
+
+      <form>
+        <div class="amount">
+          <p>Enter Amount</p>
+
+          <input
+            type="number"
+            name="text"
+            id="text"
+            placeholder="Enter amount"
+            min="0"
+            step="any"
+          />
+        </div>
+
+        <div class="dropdown">
+          <!-- From Currency -->
+          <div class="from">
+            <p>From</p>
+
+            <div class="select-container">
+              <img
+                src="https://flagsapi.com/US/flat/64.png"
+                alt="Currency flag"
+              />
+
+              <select name="from">
+                <option value="USD">USD</option>
+              </select>
+            </div>
+          </div>
+
+          <i class="fa-solid fa-arrow-right-arrow-left"></i>
+
+          <!-- To Currency -->
+          <div class="to">
+            <p>To</p>
+
+            <div class="select-container">
+              <img
+                src="https://flagsapi.com/PK/flat/64.png"
+                alt="Currency flag"
+              />
+
+              <select name="to">
+                <option value="PKR">PKR</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="message">
+          <p>Enter amount to convert</p>
+
+          <div class="button">
+            <button type="submit">Get Exchange rate</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Currency Flags Mapping -->
+    <script src="code.js"></script>
+
+    <!-- Choices.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
