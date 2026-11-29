@@ -27,8 +27,16 @@ body {
   font-family: "DM Sans", Arial, sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at 15% 15%, rgba(201, 168, 106, 0.12), transparent 25rem),
-    radial-gradient(circle at 85% 85%, rgba(36, 52, 78, 0.12), transparent 28rem),
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(201, 168, 106, 0.12),
+      transparent 25rem
+    ),
+    radial-gradient(
+      circle at 85% 85%,
+      rgba(36, 52, 78, 0.12),
+      transparent 28rem
+    ),
     linear-gradient(135deg, #ebe6da 0%, #f7f5ef 48%, #e3e9ed 100%);
 }
 
@@ -41,8 +49,6 @@ body::after {
   border-radius: 50%;
   pointer-events: none;
 }
-
-
 
 .container {
   width: min(520px, 100%);
@@ -107,7 +113,10 @@ form,
   font-family: inherit;
   font-size: 17px;
   font-weight: 600;
-  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
 }
 
 .amount input::placeholder {
@@ -143,7 +152,9 @@ form,
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--white);
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .select-container:focus-within {
@@ -186,7 +197,10 @@ form,
   background: var(--cream);
   color: var(--gold);
   font-size: 16px;
-  transition: transform 220ms ease, color 220ms ease, background 220ms ease;
+  transition:
+    transform 220ms ease,
+    color 220ms ease,
+    background 220ms ease;
 }
 
 .dropdown > i:hover {
@@ -227,7 +241,10 @@ form,
   letter-spacing: 0.6px;
   cursor: pointer;
   box-shadow: 0 12px 24px rgba(23, 36, 58, 0.18);
-  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
 }
 
 .button button:hover {
@@ -249,95 +266,94 @@ form,
 /* ===== SEARCHABLE CURRENCY DROPDOWN ===== */
 
 .select-container .choices {
-    flex: 1;
-    min-width: 0;
-    margin-bottom: 0;
-    font-family: "DM Sans", Arial, sans-serif;
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+  font-family: "DM Sans", Arial, sans-serif;
 }
 
 .choices__inner {
-    min-height: 40px !important;
-    padding: 5px 28px 5px 2px !important;
-    border: none !important;
-    border-radius: 6px !important;
-    background: transparent !important;
-    font-size: 14px !important;
-    color: var(--ink) !important;
+  min-height: 40px !important;
+  padding: 5px 28px 5px 2px !important;
+  border: none !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+  font-size: 14px !important;
+  color: var(--ink) !important;
 }
 
 .is-focused .choices__inner,
 .is-open .choices__inner {
-    border: none !important;
-    background: transparent !important;
+  border: none !important;
+  background: transparent !important;
 }
 
 .choices__list--single {
-    padding: 5px 0 !important;
+  padding: 5px 0 !important;
 }
 
 .choices__list--single .choices__item {
-    font-weight: 700;
-    color: var(--ink);
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .choices[data-type*="select-one"]::after {
-    right: 5px;
-    border-color: var(--navy-soft) transparent transparent;
+  right: 5px;
+  border-color: var(--navy-soft) transparent transparent;
 }
 
 .choices[data-type*="select-one"].is-open::after {
-    border-color: transparent transparent var(--navy-soft);
+  border-color: transparent transparent var(--navy-soft);
 }
 
 /* Dropdown panel */
 
 .choices__list--dropdown,
 .choices__list[aria-expanded] {
-    z-index: 100;
-    margin-top: 8px !important;
-    border: 1px solid var(--border) !important;
-    border-radius: 12px !important;
-    background: var(--white) !important;
-    box-shadow: 0 15px 35px rgba(20, 32, 50, 0.14);
-    overflow: hidden;
+  z-index: 100;
+  margin-top: 8px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: var(--white) !important;
+  box-shadow: 0 15px 35px rgba(20, 32, 50, 0.14);
+  overflow: hidden;
 }
 
 .choices__list--dropdown .choices__input,
 .choices__list[aria-expanded] .choices__input {
-    padding: 13px 15px !important;
-    border: none !important;
-    border-bottom: 1px solid var(--border) !important;
-    background: var(--cream) !important;
-    font-family: "DM Sans", Arial, sans-serif;
-    font-size: 14px !important;
+  padding: 13px 15px !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  background: var(--cream) !important;
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 14px !important;
 }
 
 /* Currency options */
 
 .choices__list--dropdown .choices__item,
 .choices__list[aria-expanded] .choices__item {
-    padding: 11px 15px !important;
-    font-size: 13px;
-    color: var(--ink);
+  padding: 11px 15px !important;
+  font-size: 13px;
+  color: var(--ink);
 }
 
 .choices__list--dropdown .choices__item--selectable.is-highlighted,
 .choices__list[aria-expanded] .choices__item--selectable.is-highlighted {
-    background: var(--cream) !important;
-    color: var(--navy);
+  background: var(--cream) !important;
+  color: var(--navy);
 }
 
 .choices__list--dropdown .choices__item--choice.is-selected {
-    background: rgba(201, 168, 106, 0.13);
-    font-weight: 700;
+  background: rgba(201, 168, 106, 0.13);
+  font-weight: 700;
 }
 
 /* Hide unwanted default placeholder */
 
 .choices__placeholder {
-    opacity: 1;
+  opacity: 1;
 }
-
 
 @media (max-width: 560px) {
   body {

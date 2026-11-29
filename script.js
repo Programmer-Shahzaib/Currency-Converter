@@ -1,4 +1,3 @@
-
 // ==========================================
 // 1. SELECT HTML ELEMENTS
 // ==========================================
@@ -17,315 +16,240 @@ const message = document.querySelector(".message p");
 
 const submitButton = form.querySelector("button");
 
-
 // ==========================================
 // 2. GET SUPPORTED CURRENCY CODES
 // ==========================================
 
-const supportedCurrencies = new Set(
-    Intl.supportedValuesOf("currency")
-);
-
+const supportedCurrencies = new Set(Intl.supportedValuesOf("currency"));
 
 // ==========================================
 // 3. LOAD ALL AVAILABLE CURRENCIES
 // ==========================================
 
 async function loadCurrencies() {
+  let response = await fetch(
+    "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies.json",
+  );
 
-    let response = await fetch(
-        "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies.json"
-    );
+  let currencies = await response.json();
 
-    let currencies = await response.json();
+  // Add currencies to both dropdowns
 
+  addCurrencies(fromSelect, "USD", currencies);
 
-    // Add currencies to both dropdowns
+  addCurrencies(toSelect, "PKR", currencies);
 
-    addCurrencies(fromSelect, "USD", currencies);
+  // Update initial flags
 
-    addCurrencies(toSelect, "PKR", currencies);
+  updateFlag(fromSelect, fromFlag);
 
-
-    // Update initial flags
-
-    updateFlag(fromSelect, fromFlag);
-
-    updateFlag(toSelect, toFlag);
-
+  updateFlag(toSelect, toFlag);
 }
-
 
 // ==========================================
 // 4. ADD CURRENCIES TO DROPDOWN
 // ==========================================
 
 function addCurrencies(select, defaultCurrency, currencies) {
+  select.innerHTML = "";
 
-    select.innerHTML = "";
+  for (let code in currencies) {
+    const currencyCode = code.toUpperCase();
 
-    for (let code in currencies) {
+    // Check if JavaScript supports this currency
 
-        const currencyCode = code.toUpperCase();
+    const isSupported = supportedCurrencies.has(currencyCode);
 
-        // Check if JavaScript supports this currency
+    // Check if a flag is available
 
-        const isSupported = supportedCurrencies.has(currencyCode);
+    const hasFlag = countryList[currencyCode];
 
-        // Check if a flag is available
+    // Skip unsupported currencies and currencies
+    // without an available flag
 
-        const hasFlag = countryList[currencyCode];
-
-
-        // Skip unsupported currencies and currencies
-        // without an available flag
-
-        if (!isSupported || !hasFlag) {
-            continue;
-        }
-
-
-        let option = document.createElement("option");
-
-        option.value = currencyCode;
-
-        option.textContent =
-            `${currencies[code]} (${currencyCode})`;
-
-        select.append(option);
-
+    if (!isSupported || !hasFlag) {
+      continue;
     }
 
+    let option = document.createElement("option");
 
-    // Set default currency
+    option.value = currencyCode;
 
-    select.value = defaultCurrency;
+    option.textContent = `${currencies[code]} (${currencyCode})`;
 
+    select.append(option);
+  }
 
-    // Initialize searchable dropdown
+  // Set default currency
 
-    new Choices(select, {
+  select.value = defaultCurrency;
 
-        searchEnabled: true,
+  // Initialize searchable dropdown
 
-        searchPlaceholderValue: "Search currency...",
+  new Choices(select, {
+    searchEnabled: true,
 
-        itemSelectText: "",
+    searchPlaceholderValue: "Search currency...",
 
-        shouldSort: true,
+    itemSelectText: "",
 
-        searchResultLimit: 10,
+    shouldSort: true,
 
-        position: "bottom",
+    searchResultLimit: 10,
 
-        allowHTML: false
+    position: "bottom",
 
-    });
-
+    allowHTML: false,
+  });
 }
-
 
 // ==========================================
 // 5. GET CURRENCY CODE
 // ==========================================
 
 function getCurrencyCode(select) {
-
-    return select.value.toUpperCase();
-
+  return select.value.toUpperCase();
 }
-
 
 // ==========================================
 // 6. UPDATE COUNTRY FLAGS
 // ==========================================
 
 function updateFlag(select, image) {
+  const currencyCode = getCurrencyCode(select);
 
-    const currencyCode = getCurrencyCode(select);
+  const countryCode = countryList[currencyCode];
 
-    const countryCode = countryList[currencyCode];
+  if (countryCode) {
+    image.src = `https://flagsapi.com/${countryCode}/flat/64.png`;
 
+    image.alt = `${currencyCode} flag`;
 
-    if (countryCode) {
+    image.style.visibility = "visible";
+  } else {
+    image.style.visibility = "hidden";
 
-        image.src =
-            `https://flagsapi.com/${countryCode}/flat/64.png`;
-
-        image.alt = `${currencyCode} flag`;
-
-        image.style.visibility = "visible";
-
-    } else {
-
-        image.style.visibility = "hidden";
-
-        image.alt = "Flag unavailable";
-
-    }
-
+    image.alt = "Flag unavailable";
+  }
 }
-
 
 // ==========================================
 // 7. CHANGE FLAGS WHEN CURRENCY CHANGES
 // ==========================================
 
 fromSelect.addEventListener("change", () => {
-
-    updateFlag(fromSelect, fromFlag);
-
+  updateFlag(fromSelect, fromFlag);
 });
-
 
 toSelect.addEventListener("change", () => {
-
-    updateFlag(toSelect, toFlag);
-
+  updateFlag(toSelect, toFlag);
 });
-
 
 // ==========================================
 // 8. CONVERT CURRENCY
 // ==========================================
 
 form.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-    event.preventDefault();
+  // Get amount
 
+  const amount = Number(amountInput.value.trim());
 
-    // Get amount
+  if (
+    amountInput.value.trim() === "" ||
+    !Number.isFinite(amount) ||
+    amount < 0
+  ) {
+    message.textContent = "Enter a valid amount.";
 
-    const amount = Number(amountInput.value.trim());
+    amountInput.focus();
 
+    return;
+  }
 
-    if (
-        amountInput.value.trim() === "" ||
-        !Number.isFinite(amount) ||
-        amount < 0
-    ) {
+  // Get selected currencies
 
-        message.textContent = "Enter a valid amount.";
+  const fromCurrency = getCurrencyCode(fromSelect);
 
-        amountInput.focus();
+  const toCurrency = getCurrencyCode(toSelect);
 
-        return;
+  // Disable button
 
-    }
+  submitButton.disabled = true;
 
+  submitButton.textContent = "Converting...";
 
-    // Get selected currencies
+  // Fetch exchange rates
 
-    const fromCurrency = getCurrencyCode(fromSelect);
+  let response = await fetch(
+    `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${fromCurrency.toLowerCase()}.json`,
+  );
 
-    const toCurrency = getCurrencyCode(toSelect);
+  if (!response.ok) {
+    submitButton.disabled = false;
 
+    submitButton.textContent = "Get Exchange rate";
 
-    // Disable button
+    message.textContent = "Could not fetch exchange rates.";
 
-    submitButton.disabled = true;
+    return;
+  }
 
-    submitButton.textContent = "Converting...";
+  let data = await response.json();
 
+  // Get selected currency exchange rate
 
-    // Fetch exchange rates
+  const rate = data[fromCurrency.toLowerCase()]?.[toCurrency.toLowerCase()];
 
-    let response = await fetch(
+  // Check exchange rate availability
 
-        `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${fromCurrency.toLowerCase()}.json`
-
-    );
-
-
-    if (!response.ok) {
-
-        submitButton.disabled = false;
-
-        submitButton.textContent = "Get Exchange rate";
-
-        message.textContent = "Could not fetch exchange rates.";
-
-        return;
-
-    }
-
-
-    let data = await response.json();
-
-
-    // Get selected currency exchange rate
-
-    const rate =
-        data[fromCurrency.toLowerCase()]?.[toCurrency.toLowerCase()];
-
-
-    // Check exchange rate availability
-
-    if (
-        typeof rate !== "number" ||
-        !Number.isFinite(rate)
-    ) {
-
-        message.textContent =
-            `Exchange rate unavailable for ${fromCurrency} to ${toCurrency}.`;
-
-        submitButton.disabled = false;
-
-        submitButton.textContent = "Get Exchange rate";
-
-        return;
-
-    }
-
-
-    // Calculate converted amount
-
-    const convertedAmount = amount * rate;
-
-
-    // Format original amount
-
-    const formattedAmount = new Intl.NumberFormat(undefined, {
-
-        style: "currency",
-
-        currency: fromCurrency
-
-    }).format(amount);
-
-
-    // Format converted amount
-
-    const formattedResult = new Intl.NumberFormat(undefined, {
-
-        style: "currency",
-
-        currency: toCurrency
-
-    }).format(convertedAmount);
-
-
-    // Display result
-
-    message.textContent =
-        `${formattedAmount} = ${formattedResult}`;
-
-
-    // Enable button again
+  if (typeof rate !== "number" || !Number.isFinite(rate)) {
+    message.textContent = `Exchange rate unavailable for ${fromCurrency} to ${toCurrency}.`;
 
     submitButton.disabled = false;
 
     submitButton.textContent = "Get Exchange rate";
 
-});
+    return;
+  }
 
+  // Calculate converted amount
+
+  const convertedAmount = amount * rate;
+
+  // Format original amount
+
+  const formattedAmount = new Intl.NumberFormat(undefined, {
+    style: "currency",
+
+    currency: fromCurrency,
+  }).format(amount);
+
+  // Format converted amount
+
+  const formattedResult = new Intl.NumberFormat(undefined, {
+    style: "currency",
+
+    currency: toCurrency,
+  }).format(convertedAmount);
+
+  // Display result
+
+  message.textContent = `${formattedAmount} = ${formattedResult}`;
+
+  // Enable button again
+
+  submitButton.disabled = false;
+
+  submitButton.textContent = "Get Exchange rate";
+});
 
 // ==========================================
 // 9. ACCESSIBILITY
 // ==========================================
 
 message.setAttribute("aria-live", "polite");
-
 
 // ==========================================
 // 10. START APPLICATION
